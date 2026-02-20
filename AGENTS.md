@@ -65,6 +65,20 @@ When the user message is exactly or clearly a trigger command like `INVOKE` or `
 - While creating the planning doc, always include responsive behavior/styles for tablet and mobile.
 - If responsive details are missing from design input, deduce sensible tablet/mobile behavior and mark it as inferred assumptions.
 
+7. Hard requirements for planning docs (must pass before JSON step):
+- Every section must include explicit `plugin_scope` (`core|pro|uae|unlimited-elements`).
+- Every widget mapping row must include explicit `must_have_settings_keys`.
+- Every section must include explicit tablet/mobile:
+  - `container_direction`
+  - `content_order`
+- Every style decision must be tagged as either `global` or `local`.
+- Typography and button styling must be defined as global by default, not as per-element local styling.
+
+8. Enforcement gate:
+- If any hard requirement above is missing, do not proceed to JSON generation.
+- First return a “planning doc validation failed” message and list missing items.
+- Then request/perform a planning doc correction pass.
+
 ## JSON Generation Conventions
 
 - Use `container` layout structure.

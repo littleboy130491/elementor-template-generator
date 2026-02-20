@@ -13,6 +13,12 @@ Flow:
   - `guides/{scope}/widget_available.md`
   - `guides/{scope}/json_structure.md`
 
+Planning doc must contain (hard requirements):
+- section-level `plugin_scope`
+- widget-level `must_have_settings_keys`
+- section-level tablet/mobile `container_direction` and `content_order`
+- style decisions tagged as `global` or `local`
+
 ## Output Contract
 Return:
 1. Final Elementor JSON template (single JSON object/array as requested)
@@ -51,6 +57,7 @@ Save outputs to:
 - Avoid local typography/button system styling unless explicitly requested.
 - Add custom class/id only when needed.
 - Use absolute positioning only when clearly required by design.
+- Do not serialize global typography/button tokens as local per-element styling unless explicitly required.
 
 5. Global vs local style policy
 - Keep typography and button system styles global.
@@ -95,6 +102,12 @@ Before returning JSON, verify:
 - Every mapped widget includes its `must_have_settings_keys`.
 - Tablet/mobile container direction and order are implemented per section plan.
 - Styles marked `global` in planning doc are not serialized as local element overrides unless explicitly required.
+
+## Enforcement Gate (Mandatory)
+- If planning doc misses any hard requirement, stop and return:
+  - `Planning doc validation failed`
+  - list of missing/invalid fields
+- Do not generate JSON until planning doc is corrected.
 
 ## Error Handling
 If planning doc is incomplete:

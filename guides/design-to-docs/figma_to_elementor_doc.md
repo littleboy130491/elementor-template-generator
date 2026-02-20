@@ -30,6 +30,7 @@ Each section must declare `plugin_scope`.
 Each widget mapping must declare `must_have_settings_keys`.
 Each section blueprint must explicitly define tablet/mobile `container_direction` and content `order`.
 Each style decision must be labeled `global` or `local`.
+Typography and button styles must be recorded as global decisions by default.
 
 ## Rules for Interpreting Design
 
@@ -144,3 +145,9 @@ Before handing off to JSON generation, verify:
 - Every widget includes `must_have_settings_keys`.
 - Every section has explicit tablet/mobile container direction and order.
 - Every style decision is tagged as `global` or `local`.
+- Typography/button styling is defined globally (unless explicitly required as local override).
+
+## Enforcement (Do Not Skip)
+- If any checklist item fails, the planning doc is invalid.
+- Do not continue to JSON generation.
+- Regenerate/fix the planning doc first and re-run checklist.
