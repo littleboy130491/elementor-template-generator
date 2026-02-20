@@ -25,6 +25,7 @@ Produce a planning doc with these sections (in this exact order):
 
 Do not output Elementor JSON in this step.
 Save this generated planning doc in the `docs/` directory.
+Responsive behavior for tablet and mobile must always be included in the planning doc.
 
 ## Rules for Interpreting Design
 
@@ -52,6 +53,10 @@ Save this generated planning doc in the `docs/` directory.
   - visual source reference (frame/node/screenshot area)
   - chosen Elementor container/widget
   - reason for that mapping
+
+5. Responsive deduction rule
+- Always define tablet and mobile behavior (layout, spacing, sizing, order/stacking).
+- If the design source does not provide responsive specs, infer sensible values and record them in `Open Questions / Assumptions` as inferred decisions.
 
 ## Planning Doc Template
 

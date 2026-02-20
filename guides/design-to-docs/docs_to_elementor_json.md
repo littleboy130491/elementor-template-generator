@@ -60,6 +60,7 @@ Save outputs to:
 6. Responsive behavior
 - Apply tablet/mobile overrides only where planning doc specifies differences.
 - Avoid unnecessary responsive overrides.
+- If planning doc has no explicit responsive specs, generate inferred tablet/mobile overrides from layout intent and list these as assumptions in the validation summary.
 
 ## ID and Structure Rules
 - Every node must include:

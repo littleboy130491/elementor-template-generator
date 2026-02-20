@@ -61,6 +61,10 @@ When the user message is exactly or clearly a trigger command like `INVOKE` or `
 - If user explicitly says not to include images, do not include image URLs.
 - If images are not attainable (e.g., screenshot-only input with no retrievable asset URL), keep image URLs empty (`\"url\": \"\"`).
 
+6. Responsive planning requirement:
+- While creating the planning doc, always include responsive behavior/styles for tablet and mobile.
+- If responsive details are missing from design input, deduce sensible tablet/mobile behavior and mark it as inferred assumptions.
+
 ## JSON Generation Conventions
 
 - Use `container` layout structure.
