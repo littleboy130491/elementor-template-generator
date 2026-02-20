@@ -31,11 +31,13 @@ Save outputs to:
 - Create top-level containers from `Page Structure`.
 - Apply nested containers from `Section/Container Blueprint`.
 - Set `elType`, `settings`, `elements` in valid Elementor hierarchy.
+- Respect per-section `plugin_scope` declared in the planning doc.
 
 2. Map visual blocks to widgets
 - For each `Widget Mapping` item, assign `widgetType` from `widget_available.md`.
 - Use only widgets explicitly present in the selected plugin scope.
 - Avoid WooCommerce widgets unless explicitly requested.
+- Use `must_have_settings_keys` from planning doc as required minimum settings in JSON.
 
 3. Populate settings safely
 - Use keys from `json_structure.md` (or source-validated keys in guides).
@@ -61,6 +63,7 @@ Save outputs to:
 - Apply tablet/mobile overrides only where planning doc specifies differences.
 - Avoid unnecessary responsive overrides.
 - If planning doc has no explicit responsive specs, generate inferred tablet/mobile overrides from layout intent and list these as assumptions in the validation summary.
+- Apply section-level tablet/mobile `container_direction` and `order` exactly when provided in planning doc.
 
 ## ID and Structure Rules
 - Every node must include:
@@ -88,6 +91,10 @@ Before returning JSON, verify:
 - Uses container/flexbox structure.
 - Typography/button global styles are not hardcoded locally unless requested.
 - No duplicate IDs.
+- Every JSON section respects declared `plugin_scope` from planning doc.
+- Every mapped widget includes its `must_have_settings_keys`.
+- Tablet/mobile container direction and order are implemented per section plan.
+- Styles marked `global` in planning doc are not serialized as local element overrides unless explicitly required.
 
 ## Error Handling
 If planning doc is incomplete:

@@ -26,6 +26,10 @@ Produce a planning doc with these sections (in this exact order):
 Do not output Elementor JSON in this step.
 Save this generated planning doc in the `docs/` directory.
 Responsive behavior for tablet and mobile must always be included in the planning doc.
+Each section must declare `plugin_scope`.
+Each widget mapping must declare `must_have_settings_keys`.
+Each section blueprint must explicitly define tablet/mobile `container_direction` and content `order`.
+Each style decision must be labeled `global` or `local`.
 
 ## Rules for Interpreting Design
 
@@ -74,10 +78,16 @@ Use this template:
 - Section 1: [name/purpose]
 - Section 2: [name/purpose]
 - Section 3: [name/purpose]
+  - plugin_scope: core|pro|uae|unlimited-elements
 
 ## 3) Section/Container Blueprint
 - Section: [name]
+  - plugin_scope: core|pro|uae|unlimited-elements
   - Container direction: row|column
+  - Tablet container direction:
+  - Mobile container direction:
+  - Tablet content order:
+  - Mobile content order:
   - Nesting plan:
   - Width strategy:
   - Spacing strategy (container-first):
@@ -88,9 +98,14 @@ Use this template:
   - Widget: `widgetType`
   - Plugin scope: core|pro|uae|unlimited-elements
   - Content fields needed:
+  - must_have_settings_keys:
   - Why this widget:
 
 ## 5) Styling Plan
+- global styles:
+  - [style token/decision]
+- local styles:
+  - [style decision + where applied]
 - Backgrounds:
 - Borders / radius:
 - Shadows / overlays:
@@ -125,3 +140,7 @@ Before handing off to JSON generation, verify:
 - Typography/button system is marked global by default.
 - Any local style override has a clear reason.
 - Assumptions are explicitly listed.
+- Every section has explicit `plugin_scope`.
+- Every widget includes `must_have_settings_keys`.
+- Every section has explicit tablet/mobile container direction and order.
+- Every style decision is tagged as `global` or `local`.
