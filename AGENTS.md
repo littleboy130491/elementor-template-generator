@@ -2,6 +2,8 @@
 
 ## Purpose
 This project generates Elementor JSON templates. Use the docs in `guides/` as the source of truth for widget names (`widgetType`) and JSON settings keys.
+When input comes from screenshot/Figma MCP, follow an intermediary step:
+`design -> planning doc -> json template`
 
 ## Doc Routing Rules
 
@@ -17,11 +19,47 @@ This project generates Elementor JSON templates. Use the docs in `guides/` as th
 3. For JSON node shape and settings keys, read:
 - `json_structure.md`
 
-4. If user does not explicitly request addon widgets, default to Core Elementor docs first.
+4. For design interpretation (screenshot/Figma MCP) before JSON generation, read:
+- `guides/design-to-docs/figma_to_elementor_doc.md`
 
-5. If a widget exists in multiple ecosystems, prefer Core Elementor widget when possible.
+5. For converting planning docs into Elementor JSON, read:
+- `guides/design-to-docs/docs_to_elementor_json.md`
 
-6. Avoid WooCommerce widgets unless explicitly requested.
+6. If user does not explicitly request addon widgets, default to Core Elementor docs first.
+
+7. If a widget exists in multiple ecosystems, prefer Core Elementor widget when possible.
+
+8. Avoid WooCommerce widgets unless explicitly requested.
+
+## Output Locations
+
+- Planning docs generated from design analysis must be saved in `docs/`.
+- Elementor JSON templates must be saved in `templates/`.
+- Global style or any external CSS must be saved as separate file(s) in `templates/files/`.
+
+## Trigger Workflow (`INVOKE` / `START`)
+
+When the user message is exactly or clearly a trigger command like `INVOKE` or `START`, follow this flow:
+
+1. Ask for design source input:
+- Request screenshot upload and/or Figma link (to be read via MCP).
+
+2. Automatically run design-to-docs stage:
+- Execute the process from `guides/design-to-docs/figma_to_elementor_doc.md`.
+- Save the generated planning doc in `docs/`.
+
+3. After planning doc is done, ask user:
+- "Do you want to review the planning doc first, or continue to generate the JSON template?"
+
+4. If user chooses continue:
+- Execute `guides/design-to-docs/docs_to_elementor_json.md`.
+- Save JSON to `templates/`.
+- Save any global/external CSS separately in `templates/files/`.
+
+5. Image URL rule for JSON generation:
+- Default behavior: include image URLs from Figma MCP assets.
+- If user explicitly says not to include images, do not include image URLs.
+- If images are not attainable (e.g., screenshot-only input with no retrievable asset URL), keep image URLs empty (`\"url\": \"\"`).
 
 ## JSON Generation Conventions
 
